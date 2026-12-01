@@ -1,0 +1,13 @@
+// Works whether or not the email branch ran before this node
+let r = $json;
+for (const n of ["Helix Backend Chat", "Helix Backend.", "Helix Backend"]) {
+  try { r = $(n).first().json; break; } catch (e) {}
+}
+const emailed = (r.sender || "").includes("@");
+return [{ json: { output:
+  "Ticket received: " + r.category + " (" + r.priority + " priority).\n\n" +
+  (r.suggested_reply || "") +
+  (emailed
+    ? "\n\n📧 A copy of this reply has been sent to " + r.sender + "."
+    : "\n\n📧 Want this answer by email too? Just add your email address to your next message.")
+}}];

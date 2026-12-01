@@ -1,0 +1,20 @@
+return $input.all().map(item => {
+  const j = item.json;
+  const msg = j.chatInput || "";
+  const m = msg.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+  const email = m ? m[0].toLowerCase() : "";
+  // remove the email address (and "my email is") from the problem text
+  let text = msg;
+  if (m) {
+    text = msg.replace(m[0], " ")
+      .replace(/\b(and\s+)?(please\s+)?(send\s+(it\s+)?to\s+)?(my\s+)?(e-?mail|mail|gmail)\s*(id|address)?\s*(is|:|-)?\s*[.,]?\s*$/i, "")
+      .replace(/\s{2,}/g, " ").trim();
+  }
+  return { json: {
+    channel: "chat",
+    sender: email || "chat:" + (j.sessionId || "guest"),
+    subject: "",
+    text: text || msg,
+    external_id: (j.sessionId || "guest") + "-" + Date.now()
+  }};
+});
